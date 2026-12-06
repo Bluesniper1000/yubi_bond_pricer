@@ -1,6 +1,6 @@
 **Submission Header:** Problem 1 – High-Precision Bond Pricing Engine
-**Candidate Name:** <FULL NAME>
-**Institution & Roll Identifier:** <COLLEGE> | <ROLL NUMBER>
+**Candidate Name:** Anubhab Saha
+**Institution & Roll Identifier:** VIT Vellore | 23BBS0059
 **GitHub Repository Link:** https://github.com/Bluesniper1000/yubi_bond_pricer
 **Target Commit Hash:** <SHA>
 
