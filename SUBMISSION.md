@@ -2,7 +2,7 @@
 **Candidate Name:** Anubhab Saha
 **Institution & Roll Identifier:** VIT Vellore | 23BBS0059
 **GitHub Repository Link:** https://github.com/Bluesniper1000/yubi_bond_pricer
-**Target Commit Hash:** 59789888e835aef993960643ed144ca20b8f9a22
+**Target Commit Hash:** de7ce9a27319b1e7880ec933444627f8f932ef34
 
 ## 1. Problem Definition
 Price fixed-rate bonds (including zeros) from term sheets and quotes, getting every convention right (day counts, schedules, stubs, EOM, business days), deterministically and at batch throughput, with risk measures and size-aware prices via demand elasticity.
