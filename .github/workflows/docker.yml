@@ -1,0 +1,56 @@
+name: docker-one-command
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build-and-run:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: One-command run (docker build && docker run), timed
+        run: |
+          start=$(date +%s)
+          docker build -t yubi-bondpricer .
+          built=$(date +%s)
+          docker run --name pricer-run yubi-bondpricer
+          end=$(date +%s)
+          echo "build_seconds=$((built-start))" | tee -a "$GITHUB_STEP_SUMMARY"
+          echo "run_seconds=$((end-built))"     | tee -a "$GITHUB_STEP_SUMMARY"
+          echo "total_seconds=$((end-start))"   | tee -a "$GITHUB_STEP_SUMMARY"
+          echo "TOTAL=$((end-start))" >> "$GITHUB_ENV"
+
+      - name: Collect outputs
+        run: |
+          docker cp pricer-run:/app/output ./output
+          ls -R output
+          for f in output/*/summary.json output/*/benchmark.json; do
+            [ -f "$f" ] && { echo "== $f"; cat "$f"; echo; }
+          done
+
+      - name: Enforce 3-minute budget
+        run: |
+          echo "Total wall time: ${TOTAL}s"
+          test "$TOTAL" -lt 180
+
+      - name: Determinism check (second run must give identical output SHA)
+        run: |
+          docker run --name pricer-run2 yubi-bondpricer >/dev/null
+          docker cp pricer-run2:/app/output ./output2
+          for d in sample priced; do
+            a=$(python3 -c "import json,sys;print(json.load(open(sys.argv[1]))['results_sha256'])" output/$d/summary.json)
+            b=$(python3 -c "import json,sys;print(json.load(open(sys.argv[1]))['results_sha256'])" output2/$d/summary.json)
+            echo "$d: $a vs $b"
+            test "$a" = "$b"
+          done
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pricer-output
+          path: output/
+          if-no-files-found: warn

@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools==80.9.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "bondpricer"
+version = "1.0.0"
+description = "Deterministic, high-throughput bond pricing engine"
+requires-python = "==3.14.*"
+dependencies = ["numpy==2.5.5"]
+
+[project.optional-dependencies]
+test = ["pytest==9.2.0", "hypothesis==6.155.7"]
+
+[project.scripts]
+bondpricer = "bondpricer.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "-q"
